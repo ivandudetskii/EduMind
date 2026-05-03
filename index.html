@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduMind — Школа программирования с AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0e1a;--bg2:#13152a;--surf:#1a1d35;--surf2:#232745;--bd:#2a2e4d;--p:#7c5cff;--pb:#9d83ff;--ac:#00d9a3;--w:#ffb547;--t:#f0f2ff;--td:#a0a3c5;--m:#6b6f95}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--t);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+::selection{background:var(--p);color:#fff}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle at 15% 20%,rgba(124,92,255,.12),transparent 50%),radial-gradient(circle at 85% 60%,rgba(0,217,163,.08),transparent 50%);pointer-events:none;z-index:0}
+body::after{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(124,92,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(124,92,255,.04) 1px,transparent 1px);background-size:60px 60px;pointer-events:none;z-index:0;mask-image:radial-gradient(circle at 50% 0%,#000,transparent 70%)}
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:18px 6%;display:flex;align-items:center;justify-content:space-between;background:rgba(13,14,26,.85);backdrop-filter:blur(20px);border-bottom:1px solid transparent;transition:all .3s}
+.nav.sc{border-color:var(--bd);padding:14px 6%}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.3rem;letter-spacing:-.02em}
+.li{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--p),var(--ac));display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:0 8px 20px rgba(124,92,255,.4)}
+.logo span{color:var(--pb)}
+.nv{display:flex;gap:32px;list-style:none}
+.nv a{color:var(--td);text-decoration:none;font-size:.88rem;font-weight:500;transition:color .2s}
+.nv a:hover{color:var(--t)}
+.nc{background:var(--p);color:#fff;padding:10px 22px;border-radius:10px;text-decoration:none;font-weight:600;font-size:.85rem;transition:all .3s;border:none;cursor:pointer;font-family:inherit;box-shadow:0 4px 12px rgba(124,92,255,.3)}
+.nc:hover{background:var(--pb);transform:translateY(-2px)}
+@media(max-width:768px){.nv{display:none}.nav{padding:14px 5%}}
+.hero{min-height:100vh;padding:130px 6% 80px;position:relative;display:flex;align-items:center;z-index:1}
+.hc{max-width:1300px;margin:0 auto;width:100%;display:grid;grid-template-columns:1.1fr 1fr;gap:70px;align-items:center}
+.tg{display:inline-flex;align-items:center;gap:8px;padding:7px 16px;background:rgba(124,92,255,.12);border:1px solid rgba(124,92,255,.3);border-radius:100px;font-size:.78rem;color:var(--pb);margin-bottom:28px;letter-spacing:.03em;font-weight:600}
+.tg::before{content:'';width:6px;height:6px;background:var(--ac);border-radius:50%;box-shadow:0 0 10px var(--ac);animation:pls 2s infinite}
+@keyframes pls{0%,100%{opacity:1}50%{opacity:.4}}
+h1{font-size:clamp(2.6rem,6vw,5rem);font-weight:800;line-height:1.05;letter-spacing:-.025em;margin-bottom:24px}
+.gr{background:linear-gradient(135deg,var(--pb),var(--ac));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hp{font-size:1.1rem;color:var(--td);margin-bottom:36px;max-width:540px;line-height:1.7}
+.cr{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:50px}
+.b1{background:var(--p);color:#fff;padding:16px 32px;border-radius:12px;text-decoration:none;font-weight:700;font-size:.95rem;transition:all .3s;border:none;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;gap:10px;box-shadow:0 8px 24px rgba(124,92,255,.35)}
+.b1:hover{background:var(--pb);transform:translateY(-2px)}
+.b1 svg{transition:transform .3s}
+.b1:hover svg{transform:translateX(4px)}
+.b2{background:var(--surf);color:var(--t);padding:16px 28px;border-radius:12px;text-decoration:none;font-weight:600;font-size:.95rem;border:1px solid var(--bd);transition:all .2s;font-family:inherit;cursor:pointer}
+.b2:hover{border-color:var(--p);background:var(--surf2)}
+.st{display:flex;gap:36px;padding-top:36px;border-top:1px solid var(--bd)}
+.sn{font-size:2.2rem;font-weight:800;line-height:1;background:linear-gradient(135deg,var(--pb),var(--ac));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.sl{font-size:.78rem;color:var(--m);text-transform:uppercase;letter-spacing:.08em;margin-top:6px;font-weight:500}
+.hv{position:relative;height:540px}
+.cd{position:absolute;inset:30px 0;background:var(--surf);border:1px solid var(--bd);border-radius:20px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.4);z-index:1}
+.ch{background:var(--surf2);padding:14px 18px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--bd)}
+.cdt{width:12px;height:12px;border-radius:50%;background:var(--m)}
+.cdt.r{background:#ff6b6b}.cdt.y{background:#ffd93d}.cdt.g{background:#6bcb77}
+.ct{margin-left:12px;font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--m)}
+.cb{padding:28px 24px;font-family:'JetBrains Mono',monospace;font-size:.78rem;line-height:1.85}
+.cl{display:flex;gap:14px}
+.ln{color:var(--m);width:18px;flex-shrink:0;user-select:none}
+.cc{color:var(--td)}
+.kw{color:#c084fc}.str{color:#6bcb77}.fn{color:#60a5fa}.cm{color:var(--m);font-style:italic}.nm{color:var(--w)}
+.tc{display:inline-block;width:7px;height:14px;background:var(--ac);margin-left:2px;animation:bk 1s infinite;vertical-align:middle}
+@keyframes bk{0%,50%{opacity:1}51%,100%{opacity:0}}
+.fc{position:absolute;background:var(--surf2);border:1px solid var(--bd);border-radius:14px;padding:14px 18px;box-shadow:0 20px 50px rgba(0,0,0,.4);z-index:2}
+.fc1{top:-10px;left:-30px;animation:fl1 5s ease-in-out infinite}
+.fc2{bottom:50px;right:-20px;animation:fl2 6s ease-in-out infinite}
+@keyframes fl1{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-12px) rotate(-3deg)}}
+@keyframes fl2{0%,100%{transform:translateY(0) rotate(2deg)}50%{transform:translateY(-10px) rotate(2deg)}}
+.fci{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:6px}
+.fci.pp{background:rgba(124,92,255,.15);color:var(--pb)}
+.fci.gn{background:rgba(0,217,163,.15);color:var(--ac)}
+.ft{font-size:.85rem;font-weight:600}
+.fs{font-size:.7rem;color:var(--m);margin-top:2px}
+@media(max-width:968px){.hc{grid-template-columns:1fr;gap:50px}.hv{height:380px;max-width:420px;margin:0 auto}.st{flex-wrap:wrap;gap:24px}.sn{font-size:1.7rem}}
+section{padding:100px 6%;position:relative;z-index:1}
+.si{max-width:1300px;margin:0 auto}
+.stg{display:inline-block;padding:6px 14px;background:rgba(124,92,255,.1);border:1px solid rgba(124,92,255,.25);border-radius:100px;font-size:.72rem;color:var(--pb);text-transform:uppercase;letter-spacing:.1em;font-weight:600;margin-bottom:20px}
+.stt{font-size:clamp(2rem,4.5vw,3.4rem);font-weight:800;line-height:1.1;letter-spacing:-.02em;margin-bottom:20px}
+.ssb{color:var(--td);font-size:1.05rem;max-width:620px;line-height:1.7;margin-bottom:60px}
+.adv{background:linear-gradient(180deg,transparent 0%,var(--bg2) 100%);border-top:1px solid var(--bd);border-bottom:1px solid var(--bd)}
+.ag{display:grid;grid-template-columns:.9fr 1.1fr;gap:50px;align-items:start}
+.ai h3{font-size:1.6rem;font-weight:800;margin-bottom:14px;line-height:1.2}
+.ai p{color:var(--td);font-size:.96rem;line-height:1.7;margin-bottom:28px}
+.afs{list-style:none}
+.af{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--bd)}
+.af:last-child{border-bottom:none}
+.fk{width:22px;height:22px;background:rgba(0,217,163,.15);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--ac);flex-shrink:0;margin-top:1px}
+.ft2{color:var(--t);font-size:.92rem;line-height:1.55}
+.ft2 b{color:var(--pb);font-weight:600}
+.cco{background:var(--surf);border:1px solid var(--bd);border-radius:20px;overflow:hidden;height:580px;display:flex;flex-direction:column}
+.chh{padding:18px 22px;background:var(--surf2);border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:14px}
+.cav{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--p),var(--ac));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700}
+.cif{flex:1}
+.cn{font-weight:700;font-size:.95rem}
+.cs{font-size:.75rem;color:var(--ac);margin-top:2px;display:flex;align-items:center;gap:6px}
+.cs::before{content:'';width:6px;height:6px;background:var(--ac);border-radius:50%;box-shadow:0 0 8px var(--ac)}
+.cmg{flex:1;padding:24px;overflow-y:auto;display:flex;flex-direction:column;gap:14px}
+.cmg::-webkit-scrollbar{width:4px}
+.cmg::-webkit-scrollbar-track{background:transparent}
+.cmg::-webkit-scrollbar-thumb{background:var(--bd);border-radius:2px}
+.msg{max-width:85%;padding:12px 16px;border-radius:14px;font-size:.9rem;line-height:1.55;animation:mi .3s ease}
+@keyframes mi{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.msg.bt{background:var(--surf2);border:1px solid var(--bd);align-self:flex-start;border-top-left-radius:4px}
+.msg.us{background:linear-gradient(135deg,var(--p),#6549d8);color:#fff;align-self:flex-end;border-top-right-radius:4px}
+.qr{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px;align-self:flex-start;max-width:100%}
+.qb{background:rgba(124,92,255,.1);border:1px solid rgba(124,92,255,.3);color:var(--pb);padding:8px 14px;border-radius:100px;cursor:pointer;font-size:.82rem;font-weight:500;font-family:inherit;transition:all .2s}
+.qb:hover{background:rgba(124,92,255,.2);transform:translateY(-1px)}
+.tp{background:var(--surf2);border:1px solid var(--bd);padding:14px 18px;border-radius:14px;border-top-left-radius:4px;align-self:flex-start;display:flex;gap:4px}
+.tpd{width:6px;height:6px;background:var(--td);border-radius:50%;animation:td 1.2s infinite}
+.tpd:nth-child(2){animation-delay:.15s}
+.tpd:nth-child(3){animation-delay:.3s}
+@keyframes td{0%,60%,100%{transform:translateY(0);opacity:.4}30%{transform:translateY(-6px);opacity:1}}
+.crc{background:linear-gradient(135deg,rgba(124,92,255,.15),rgba(0,217,163,.08));border:1px solid rgba(124,92,255,.4);border-radius:14px;padding:18px;margin-top:4px;align-self:flex-start;max-width:95%;animation:mi .4s ease}
+.crt{display:inline-block;background:var(--ac);color:#0d0e1a;padding:3px 10px;border-radius:100px;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px}
+.crn{font-weight:700;font-size:1rem;margin-bottom:8px}
+.crd{font-size:.85rem;color:var(--td);line-height:1.6;margin-bottom:14px}
+.crm{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:14px;font-size:.78rem}
+.mi{display:flex;align-items:center;gap:6px;color:var(--td)}
+.mi b{color:var(--t);font-weight:600}
+.crb{background:var(--p);color:#fff;border:none;padding:10px 18px;border-radius:8px;font-family:inherit;font-weight:600;font-size:.85rem;cursor:pointer;width:100%;transition:background .2s}
+.crb:hover{background:var(--pb)}
+.cir{padding:16px;border-top:1px solid var(--bd);background:var(--surf2);display:flex;gap:8px}
+.ci{flex:1;background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;color:var(--t);font-family:inherit;font-size:.9rem;outline:none}
+.ci:disabled{opacity:.5}
+.csb{background:var(--p);color:#fff;border:none;border-radius:10px;width:44px;height:44px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.csb:disabled{opacity:.4;cursor:not-allowed}
+@media(max-width:968px){.ag{grid-template-columns:1fr;gap:40px}.cco{height:540px}}
+.cg{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.cc2{background:var(--surf);border:1px solid var(--bd);border-radius:20px;padding:32px 28px;transition:all .3s}
+.cc2:hover{transform:translateY(-6px);border-color:rgba(124,92,255,.5);box-shadow:0 20px 50px rgba(124,92,255,.12)}
+.cic{width:56px;height:56px;border-radius:14px;background:linear-gradient(135deg,rgba(124,92,255,.2),rgba(0,217,163,.1));border:1px solid rgba(124,92,255,.3);display:flex;align-items:center;justify-content:center;color:var(--pb);margin-bottom:22px}
+.ctg{display:inline-block;padding:4px 10px;background:rgba(0,217,163,.12);border-radius:100px;font-size:.7rem;font-weight:600;color:var(--ac);margin-bottom:12px;letter-spacing:.03em;text-transform:uppercase}
+.ctg.pop{background:rgba(255,181,71,.12);color:var(--w)}
+.cc2 h3{font-size:1.3rem;font-weight:800;margin-bottom:8px}
+.cc2 p{color:var(--td);font-size:.9rem;line-height:1.65;margin-bottom:22px;min-height:70px}
+.cmt{display:flex;gap:16px;padding-bottom:18px;border-bottom:1px solid var(--bd);margin-bottom:18px}
+.cmi{display:flex;align-items:center;gap:6px;font-size:.78rem;color:var(--td)}
+.cmi b{color:var(--t);font-weight:600}
+.cbt{display:flex;align-items:center;justify-content:space-between}
+.cp{font-size:1.3rem;font-weight:800}
+.cps{font-size:.75rem;color:var(--m);margin-top:2px}
+.clk{color:var(--pb);text-decoration:none;font-weight:600;font-size:.85rem;display:flex;align-items:center;gap:6px;cursor:pointer;transition:gap .2s}
+.clk:hover{gap:10px}
+@media(max-width:968px){.cg{grid-template-columns:1fr}}
+.hsec{background:var(--bg2)}
+.sg{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.sp{background:var(--surf);border:1px solid var(--bd);border-radius:18px;padding:28px 22px;transition:all .3s}
+.sp:hover{border-color:rgba(124,92,255,.4);transform:translateY(-4px)}
+.snm{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--p),var(--ac));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.95rem;margin-bottom:18px}
+.sp h3{font-size:1.1rem;font-weight:700;margin-bottom:8px}
+.sp p{color:var(--td);font-size:.85rem;line-height:1.6}
+@media(max-width:968px){.sg{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.sg{grid-template-columns:1fr}}
+.rg{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.rv{background:var(--surf);border:1px solid var(--bd);border-radius:18px;padding:28px}
+.rh{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.ra{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--p),var(--ac));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:1rem}
+.ran{font-weight:700;font-size:.92rem}
+.rro{color:var(--m);font-size:.78rem;margin-top:2px}
+.rs{color:var(--w);margin-bottom:12px;font-size:.95rem;letter-spacing:2px}
+.rt{color:var(--td);line-height:1.7;font-size:.92rem}
+.rj{margin-top:14px;padding-top:14px;border-top:1px solid var(--bd);font-size:.78rem;color:var(--ac);font-weight:600}
+@media(max-width:968px){.rg{grid-template-columns:1fr}}
+.cf{margin:0 6% 100px;background:linear-gradient(135deg,rgba(124,92,255,.15),rgba(0,217,163,.08));border:1px solid rgba(124,92,255,.3);border-radius:28px;padding:80px 40px;text-align:center;position:relative;overflow:hidden;z-index:1}
+.cf::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(124,92,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(124,92,255,.06) 1px,transparent 1px);background-size:40px 40px;mask-image:radial-gradient(circle at 50% 50%,#000,transparent 70%);pointer-events:none}
+.cf h2{font-size:clamp(2rem,4vw,3rem);font-weight:800;line-height:1.1;margin-bottom:18px;position:relative;z-index:1}
+.cf p{color:var(--td);font-size:1.05rem;max-width:540px;margin:0 auto 36px;line-height:1.7;position:relative;z-index:1}
+.cf .b1{position:relative;z-index:1}
+footer{border-top:1px solid var(--bd);padding:50px 6% 30px;text-align:center;position:relative;z-index:1}
+.fl{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:1.3rem;margin-bottom:14px}
+.fi{color:var(--td);font-size:.88rem;margin-bottom:24px;line-height:1.7}
+.fb{color:var(--m);font-size:.78rem;padding-top:24px;border-top:1px solid var(--bd)}
+.mo{display:none;position:fixed;inset:0;background:rgba(13,14,26,.85);backdrop-filter:blur(8px);z-index:200;align-items:center;justify-content:center;padding:20px}
+.mo.ac{display:flex}
+.md{background:var(--surf);border:1px solid var(--bd);border-radius:20px;padding:38px;max-width:460px;width:100%;position:relative;animation:mdi .3s ease}
+@keyframes mdi{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
+.mc{position:absolute;top:16px;right:16px;width:36px;height:36px;background:var(--bg);border:1px solid var(--bd);border-radius:50%;color:var(--t);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.3rem}
+.md h3{font-size:1.5rem;font-weight:800;margin-bottom:8px}
+.ms{color:var(--td);font-size:.92rem;margin-bottom:24px}
+.fg{margin-bottom:16px}
+.fll{display:block;font-size:.78rem;color:var(--td);margin-bottom:8px;font-weight:500}
+.fin{width:100%;background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:12px 16px;color:var(--t);font-family:inherit;font-size:.92rem;outline:none;transition:border-color .2s}
+.fin:focus{border-color:var(--p)}
+.msu{text-align:center;padding:20px 0;display:none}
+.msu.ac{display:block}
+.mf.hd{display:none}
+.sui{width:72px;height:72px;background:rgba(0,217,163,.15);border:1px solid rgba(0,217,163,.3);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--ac);margin:0 auto 20px}
+</style>
+</head>
+<body>
+<nav class="nav" id="nav">
+<div class="logo"><div class="li"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>Edu<span>Mind</span></div>
+<ul class="nv">
+<li><a href="#advisor">AI-наставник</a></li>
+<li><a href="#courses">Курсы</a></li>
+<li><a href="#how">Обучение</a></li>
+<li><a href="#reviews">Отзывы</a></li>
+</ul>
+<button class="nc" onclick="om()">Записаться</button>
+</nav>
+
+<section class="hero">
+<div class="hc">
+<div>
+<div class="tg">AI-наставник · 24/7 поддержка</div>
+<h1>Стань <span class="gr">программистом</span> за 6 месяцев</h1>
+<p class="hp">Онлайн-школа с персональным AI-наставником, который подбирает курс под твои цели, помогает с задачами и не даёт забросить обучение. Гарантируем трудоустройство.</p>
+<div class="cr">
+<a href="#advisor" class="b1">Подобрать курс с AI<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+<button class="b2" onclick="om()">Бесплатный пробный урок</button>
+</div>
+<div class="st">
+<div><div class="sn">12 000+</div><div class="sl">Выпускников</div></div>
+<div><div class="sn">87%</div><div class="sl">Трудоустройство</div></div>
+<div><div class="sn">180K</div><div class="sl">Средняя зарплата</div></div>
+</div>
+</div>
+
+<div class="hv">
+<div class="fc fc1">
+<div class="fci pp"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+<div class="ft">15 курсов</div>
+<div class="fs">Frontend · Backend · DevOps</div>
+</div>
+
+<div class="cd">
+<div class="ch"><div class="cdt r"></div><div class="cdt y"></div><div class="cdt g"></div><div class="ct">first_program.py</div></div>
+<div class="cb">
+<div class="cl"><span class="ln">1</span><span class="cc"><span class="cm"># Твой первый AI-проект</span></span></div>
+<div class="cl"><span class="ln">2</span><span class="cc"><span class="kw">from</span> ai <span class="kw">import</span> Assistant</span></div>
+<div class="cl"><span class="ln">3</span><span class="cc"></span></div>
+<div class="cl"><span class="ln">4</span><span class="cc"><span class="kw">def</span> <span class="fn">learn_to_code</span>():</span></div>
+<div class="cl"><span class="ln">5</span><span class="cc">&nbsp;&nbsp;mentor = Assistant()</span></div>
+<div class="cl"><span class="ln">6</span><span class="cc">&nbsp;&nbsp;skill = mentor.<span class="fn">teach</span>(<span class="str">"Python"</span>)</span></div>
+<div class="cl"><span class="ln">7</span><span class="cc">&nbsp;&nbsp;<span class="kw">return</span> skill * <span class="nm">100</span></span></div>
+<div class="cl"><span class="ln">8</span><span class="cc"></span></div>
+<div class="cl"><span class="ln">9</span><span class="cc"><span class="cm"># Запусти карьеру</span><span class="tc"></span></span></div>
+</div>
+</div>
+
+<div class="fc fc2">
+<div class="fci gn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+<div class="ft">Гарантия работы</div>
+<div class="fs">Или вернём деньги</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="adv" id="advisor">
+<div class="si">
+<div class="stg">AI-наставник</div>
+<h2 class="stt">Не знаешь, с чего начать?<br><span class="gr">Спроси AI</span></h2>
+<p class="ssb">Наш AI-наставник проанализирует твои цели, опыт и интересы — и подберёт идеальный курс. Это бесплатно и занимает 2 минуты.</p>
+
+<div class="ag">
+<div class="ai">
+<h3>Персональный подбор за 2 минуты</h3>
+<p>AI задаст несколько вопросов о твоём бэкграунде и целях, после чего предложит конкретный курс с программой и сроками.</p>
+<ul class="afs">
+<li class="af"><div class="fk"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div><div class="ft2"><b>Анализ целей</b> — карьерный рост, смена профессии, или хобби</div></li>
+<li class="af"><div class="fk"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div><div class="ft2"><b>Учёт времени</b> — программы под занятых людей с работой</div></li>
+<li class="af"><div class="fk"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div><div class="ft2"><b>Прогноз зарплаты</b> — сколько будешь получать после курса</div></li>
+<li class="af"><div class="fk"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div><div class="ft2"><b>Бесплатный пробный</b> — попробуй формат до оплаты</div></li>
+</ul>
+</div>
+
+<div class="cco">
+<div class="chh"><div class="cav">AI</div><div class="cif"><div class="cn">EduMind AI</div><div class="cs">онлайн · отвечает мгновенно</div></div></div>
+<div class="cmg" id="cmsg">
+<div class="msg bt">Привет! 👋 Я помогу подобрать идеальный курс. Расскажи, для чего хочешь изучать программирование?</div>
+<div class="qr" id="qr1">
+<button class="qb" onclick="aq('goal','career','Хочу сменить профессию')">Сменить профессию</button>
+<button class="qb" onclick="aq('goal','growth','Карьерный рост в IT')">Карьерный рост</button>
+<button class="qb" onclick="aq('goal','hobby','Для себя, хобби')">Для себя</button>
+<button class="qb" onclick="aq('goal','business','Свои проекты')">Свои проекты</button>
+</div>
+</div>
+<div class="cir"><input type="text" class="ci" placeholder="Или напиши свой вопрос..." disabled><button class="csb" disabled><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button></div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="courses">
+<div class="si">
+<div class="stg">Программы обучения</div>
+<h2 class="stt">Выбери своё <span class="gr">направление</span></h2>
+<p class="ssb">15 курсов для разного уровня — от полного нуля до продвинутых техник. Все с поддержкой наставника и проектами в портфолио.</p>
+
+<div class="cg">
+<div class="cc2">
+<div class="cic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+<div class="ctg pop">★ Топ продаж</div>
+<h3>Frontend разработчик</h3>
+<p>HTML, CSS, JavaScript, React. От первого сайта до коммерческих проектов и устройства на работу.</p>
+<div class="cmt"><div class="cmi"><b>6 мес</b></div><div class="cmi">С нуля</div></div>
+<div class="cbt"><div><div class="cp">59 000 ₽</div><div class="cps">или 4 916 ₽/мес</div></div><a class="clk">Подробнее →</a></div>
+</div>
+
+<div class="cc2">
+<div class="cic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></div>
+<div class="ctg">Высокий спрос</div>
+<h3>Backend на Python</h3>
+<p>Python, Django, базы данных, REST API. Стань востребованным разработчиком серверной части.</p>
+<div class="cmt"><div class="cmi"><b>8 мес</b></div><div class="cmi">С нуля</div></div>
+<div class="cbt"><div><div class="cp">72 000 ₽</div><div class="cps">или 6 000 ₽/мес</div></div><a class="clk">Подробнее →</a></div>
+</div>
+
+<div class="cc2">
+<div class="cic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+<div class="ctg">Новинка</div>
+<h3>Fullstack разработчик</h3>
+<p>Frontend + Backend в одном курсе. Создавай полные веб-приложения от начала до конца.</p>
+<div class="cmt"><div class="cmi"><b>10 мес</b></div><div class="cmi">Базовые навыки</div></div>
+<div class="cbt"><div><div class="cp">95 000 ₽</div><div class="cps">или 7 916 ₽/мес</div></div><a class="clk">Подробнее →</a></div>
+</div>
+
+<div class="cc2">
+<div class="cic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div>
+<div class="ctg">Высокая зарплата</div>
+<h3>Data Science / AI</h3>
+<p>Python, машинное обучение, нейросети, работа с данными. Самая перспективная ниша IT.</p>
+<div class="cmt"><div class="cmi"><b>12 мес</b></div><div class="cmi">Знание Python</div></div>
+<div class="cbt"><div><div class="cp">120 000 ₽</div><div class="cps">или 10 000 ₽/мес</div></div><a class="clk">Подробнее →</a></div>
+</div>
+
+<div class="cc2">
+<div class="cic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+<div class="ctg pop">★ Бестселлер</div>
+<h3>Mobile · iOS / Android</h3>
+<p>Создавай приложения для App Store и Google Play. Swift и Kotlin от основ до публикации.</p>
+<div class="cmt"><div class="cmi"><b>9 мес</b></div><div class="cmi">С нуля</div></div>
+<div class="cbt"><div><div class="cp">85 000 ₽</div><div class="cps">или 7 083 ₽/мес</div></div><a class="clk">Подробнее →</a></div>
+</div>
+
+<div class="cc2">
+<div class="cic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
+<div class="ctg">Новинка</div>
+<h3>DevOps инженер</h3>
+<p>Linux, Docker, Kubernetes, CI/CD. Самая высокооплачиваемая ниша с минимальной конкуренцией.</p>
+<div class="cmt"><div class="cmi"><b>10 мес</b></div><div class="cmi">Базовые навыки</div></div>
+<div class="cbt"><div><div class="cp">110 000 ₽</div><div class="cps">или 9 166 ₽/мес</div></div><a class="clk">Подробнее →</a></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="hsec" id="how">
+<div class="si">
+<div class="stg">Процесс обучения</div>
+<h2 class="stt">Как проходит <span class="gr">обучение</span></h2>
+<div class="sg">
+<div class="sp"><div class="snm">1</div><h3>AI-подбор курса</h3><p>Ответь на вопросы AI-наставника — получи персональную программу с учётом целей и опыта.</p></div>
+<div class="sp"><div class="snm">2</div><h3>Видео-уроки</h3><p>Смотри в удобное время. Каждая тема — короткие лекции по 10–15 минут с практикой.</p></div>
+<div class="sp"><div class="snm">3</div><h3>Практика и проекты</h3><p>Решай задачи, делай проекты для портфолио. Наставник проверяет и даёт фидбек за 24ч.</p></div>
+<div class="sp"><div class="snm">4</div><h3>Трудоустройство</h3><p>Карьерный центр поможет с резюме и собесами. Гарантируем оффер за 3 месяца.</p></div>
+</div>
+</div>
+</section>
+
+<section id="reviews">
+<div class="si">
+<div class="stg">Истории успеха</div>
+<h2 class="stt">Наши <span class="gr">выпускники</span></h2>
+<p class="ssb">Тысячи людей сменили профессию и удвоили доход благодаря EduMind. Вот их истории.</p>
+
+<div class="rg">
+<div class="rv">
+<div class="rh"><div class="ra">М</div><div><div class="ran">Михаил Корнеев</div><div class="rro">Был экономистом</div></div></div>
+<div class="rs">★★★★★</div>
+<p class="rt">В 32 года решил сменить профессию. AI-наставник посоветовал Frontend — попал в точку. Через 7 месяцев устроился в крупный банк на 180к.</p>
+<div class="rj">→ Frontend-разработчик в Альфа-Банк</div>
+</div>
+
+<div class="rv">
+<div class="rh"><div class="ra">А</div><div><div class="ran">Анастасия Романова</div><div class="rro">Была учителем</div></div></div>
+<div class="rs">★★★★★</div>
+<p class="rt">Самое крутое — поддержка наставников. Когда застряла на 3-м модуле, мне ответили в течение часа и помогли разобраться.</p>
+<div class="rj">→ Python-разработчик в Ozon</div>
+</div>
+
+<div class="rv">
+<div class="rh"><div class="ra">Д</div><div><div class="ran">Денис Якушев</div><div class="rro">Был курьером</div></div></div>
+<div class="rs">★★★★★</div>
+<p class="rt">Учился по вечерам после работы 9 месяцев. Сейчас зарабатываю в 4 раза больше. Помощь в трудоустройстве реально работает.</p>
+<div class="rj">→ Mobile-разработчик в Яндекс</div>
+</div>
+</div>
+</div>
+</section>
+
+<div class="cf">
+<h2>Готов начать <span class="gr">новую жизнь?</span></h2>
+<p>Запишись на бесплатный пробный урок — попробуй формат и пойми, твоё ли это направление.</p>
+<button class="b1" onclick="om()">Бесплатный пробный урок<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+</div>
+
+<footer>
+<div class="fl"><div class="li"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>Edu<span style="color:var(--pb)">Mind</span></div>
+<div class="fi">Онлайн-школа программирования с AI-наставником<br>+7 (495) 000-00-00 · hello@edumind.ru</div>
+<div class="fb">© 2026 EduMind. Все права защищены.</div>
+</footer>
+
+<div class="mo" id="mo">
+<div class="md">
+<button class="mc" onclick="cm()">×</button>
+<div class="mf" id="mf">
+<h3>Бесплатный пробный урок</h3>
+<p class="ms">Познакомим с платформой и наставником</p>
+<div class="fg"><label class="fll">Ваше имя</label><input type="text" class="fin" id="ln" placeholder="Иван"></div>
+<div class="fg"><label class="fll">Телефон</label><input type="tel" class="fin" id="lp" placeholder="+7 (___) ___-__-__"></div>
+<button class="b1" style="width:100%;justify-content:center" onclick="sl()">Записаться на урок</button>
+</div>
+<div class="msu" id="msu">
+<div class="sui"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>
+<h3>Записал!</h3>
+<p style="color:var(--td);margin-top:12px;line-height:1.7">Менеджер свяжется в течение 15 минут.</p>
+</div>
+</div>
+</div>
+
+<script>
+window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('sc',window.scrollY>30));
+
+const qd={goal:null,level:null,time:null};
+const cs={
+'career-beginner-medium':{n:'Frontend разработчик',d:'Идеально для смены профессии. Быстрый вход в IT, высокий спрос на рынке.',du:'6 месяцев',pr:'59 000 ₽',sl:'120-180К'},
+'career-beginner-much':{n:'Fullstack разработчик',d:'Полная смена профессии за 10 месяцев. Универсальный специалист.',du:'10 месяцев',pr:'95 000 ₽',sl:'150-220К'},
+'career-some-medium':{n:'Backend на Python',d:'Серверная разработка с упором на Python. Высокая зарплата с первой работы.',du:'8 месяцев',pr:'72 000 ₽',sl:'150-250К'},
+'career-some-much':{n:'Data Science / AI',d:'Самая горячая ниша IT. Высокие зарплаты, интересные задачи.',du:'12 месяцев',pr:'120 000 ₽',sl:'200-350К'},
+'growth-some-medium':{n:'DevOps инженер',d:'Прокачка в одну из самых высокооплачиваемых ниш. Минимум конкуренции.',du:'10 месяцев',pr:'110 000 ₽',sl:'250-400К'},
+'growth-some-much':{n:'Data Science / AI',d:'Расширение компетенций. Опыт + новые навыки = резкий скачок дохода.',du:'12 месяцев',pr:'120 000 ₽',sl:'200-350К'},
+'hobby-beginner-low':{n:'Frontend разработчик',d:'Идеально для хобби — быстрый видимый результат.',du:'6 месяцев',pr:'59 000 ₽',sl:'фриланс от 30К'},
+'hobby-beginner-medium':{n:'Mobile · iOS / Android',d:'Создавай свои мобильные приложения. Отличное направление для хобби.',du:'9 месяцев',pr:'85 000 ₽',sl:'свои проекты'},
+'business-beginner-medium':{n:'Fullstack разработчик',d:'Идеально для своих проектов — сможешь делать MVP сам.',du:'10 месяцев',pr:'95 000 ₽',sl:'свой бизнес'},
+'business-some-medium':{n:'Fullstack разработчик',d:'Уже знаешь основы — выведем на уровень для запуска проектов с нуля.',du:'10 месяцев',pr:'95 000 ₽',sl:'свой бизнес'}
+};
+
+function aq(s,v,t){
+qd[s]=v;
+am('us',t);
+document.querySelectorAll('.qr').forEach(e=>e.remove());
+st();
+setTimeout(()=>{
+ht();
+if(s==='goal'){am('bt','Отлично! А какой у тебя сейчас уровень в программировании?');aqr([{v:'beginner',t:'Полный ноль'},{v:'some',t:'Знаю основы'},{v:'experienced',t:'Уже работаю в IT'}],'level');}
+else if(s==='level'){am('bt','Понял! Сколько часов в неделю готов уделять обучению?');aqr([{v:'low',t:'5–10 часов'},{v:'medium',t:'10–20 часов'},{v:'much',t:'20+ часов'}],'time');}
+else if(s==='time'){sr();}
+},1200);
+}
+
+function am(typ,txt){
+const m=document.getElementById('cmsg');
+const d=document.createElement('div');
+d.className=`msg ${typ}`;
+d.textContent=txt;
+m.appendChild(d);
+m.scrollTop=m.scrollHeight;
+}
+
+function aqr(opts,s){
+const m=document.getElementById('cmsg');
+const d=document.createElement('div');
+d.className='qr';
+opts.forEach(o=>{const b=document.createElement('button');b.className='qb';b.textContent=o.t;b.onclick=()=>aq(s,o.v,o.t);d.appendChild(b);});
+m.appendChild(d);
+m.scrollTop=m.scrollHeight;
+}
+
+function st(){
+const m=document.getElementById('cmsg');
+const d=document.createElement('div');
+d.className='tp';d.id='tpi';
+d.innerHTML='<div class="tpd"></div><div class="tpd"></div><div class="tpd"></div>';
+m.appendChild(d);
+m.scrollTop=m.scrollHeight;
+}
+
+function ht(){const t=document.getElementById('tpi');if(t)t.remove();}
+
+function sr(){
+const{goal,level,time}=qd;
+const k=`${goal}-${level}-${time}`;
+let c=cs[k];
+if(!c){
+if(goal==='career')c=cs['career-beginner-medium'];
+else if(goal==='growth')c=cs['growth-some-medium'];
+else if(goal==='hobby')c=cs['hobby-beginner-medium'];
+else if(goal==='business')c=cs['business-beginner-medium'];
+else c=cs['career-beginner-medium'];
+}
+am('bt','На основе твоих ответов я подобрал идеальный курс 👇');
+setTimeout(()=>{
+const m=document.getElementById('cmsg');
+const d=document.createElement('div');
+d.className='crc';
+d.innerHTML=`<div class="crt">Рекомендация AI</div><div class="crn">${c.n}</div><div class="crd">${c.d}</div><div class="crm"><div class="mi">⏱ <b>${c.du}</b></div><div class="mi">💰 <b>${c.pr}</b></div><div class="mi">📈 <b>${c.sl}</b></div></div><button class="crb" onclick="om()">Записаться на пробный урок</button>`;
+m.appendChild(d);
+m.scrollTop=m.scrollHeight;
+setTimeout(()=>am('bt','Хочешь обсудить детали? Запишись на бесплатный пробный — менеджер ответит лично.'),600);
+},400);
+}
+
+function om(){document.getElementById('mo').classList.add('ac');document.getElementById('mf').classList.remove('hd');document.getElementById('msu').classList.remove('ac');}
+function cm(){document.getElementById('mo').classList.remove('ac');}
+document.getElementById('mo').addEventListener('click',e=>{if(e.target.id==='mo')cm();});
+
+function sl(){
+const n=document.getElementById('ln').value.trim();
+const p=document.getElementById('lp').value.trim();
+if(!n||!p){alert('Заполните имя и телефон');return;}
+document.getElementById('mf').classList.add('hd');
+document.getElementById('msu').classList.add('ac');
+setTimeout(()=>{document.getElementById('ln').value='';document.getElementById('lp').value='';},500);
+}
+
+document.getElementById('lp').addEventListener('input',e=>{
+let v=e.target.value.replace(/\D/g,'');
+if(v.startsWith('8'))v='7'+v.slice(1);
+if(!v.startsWith('7'))v='7'+v;
+v=v.slice(0,11);
+let f='+7';
+if(v.length>1)f+=' ('+v.slice(1,4);
+if(v.length>=5)f+=') '+v.slice(4,7);
+if(v.length>=8)f+='-'+v.slice(7,9);
+if(v.length>=10)f+='-'+v.slice(9,11);
+e.target.value=f;
+});
+</script>
+
+</body>
+</html>
